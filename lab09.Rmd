@@ -81,7 +81,7 @@ month <- if (length(args) > 0) args[1] else "2011-11"   # default if none given
 3.  Using `R/functions.R`, complete the table below by recording the input and output of each stage. Identify the one stage that has a side effect.
 
     | Stage | Function | Input | Output |
-    |------------------|------------------|------------------|------------------|
+    |----|----|----|----|
     | Get | `read_extract()` | CSV file path | Raw sales data |
     | Check | `validate_extract()` | Raw sales data | Validated data |
     | Prepare | `clean_sales()` | Validated data | Clean sales data |
@@ -230,7 +230,7 @@ The files in `data/incoming/` are three faulty versions of the November extract.
 1.  In `R/functions.R`, rewrite `validate_extract()` as a chain of five rules, using the following levels as a starting point:
 
     | Rule | `pointblank` function | Non-blocking (warn) | Blocking (stop) |
-    |------------------|------------------|------------------|------------------|
+    |----|----|----|----|
     | All eight columns present | `col_exists()` |  | any failure (`stop_on_fail()`) |
     | No negative prices, except bad-debt adjustments (invoices starting "A") | `col_vals_gte()` | 1 line | 1% of lines |
     | Positive quantities, except cancellations (invoices starting "C") | `col_vals_gt()` | 1% | 5% |
@@ -290,6 +290,8 @@ tar_make()
 **Your answer:**
 
 <details>
+
+The existing report is from a previous successful run. It should not be distributed as the latest report because the current delivery failed validation. The pipeline maintainer should receive a failure notification by email.
 
 <summary>Hint for Exercise 4</summary>
 
